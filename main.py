@@ -18,6 +18,9 @@ PITCH = (
 
 
 def main() -> None:
+    # The gate allows at most 140 characters; fail loudly in
+    # development rather than ship a pitch that scores as invalid.
+    assert len(PITCH) <= 140, f"pitch is {len(PITCH)} characters"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
